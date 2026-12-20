@@ -34,7 +34,7 @@
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.9;overflow-x:clip;max-width:100vw;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 button{font:inherit;cursor:pointer;min-height:44px}
 h1,h2,h3,.maru{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.4}
 .wrap{width:min(1060px,92vw);margin:0 auto}
@@ -85,7 +85,7 @@ section{padding:96px 0;position:relative}
 .hero-art{position:relative}
 .hero-art figure{margin:0;background:var(--mist);isolation:isolate;overflow:hidden;border-radius:46% 54% 52% 48%/42% 44% 56% 58%;padding:9% 7% 4%;animation:floaty 6s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.hero-art img{width:100%;aspect-ratio:1/1;object-fit:contain;mix-blend-mode:multiply}
+.hero-art img{width:100%;height:auto;max-height:min(520px,72vh);aspect-ratio:1/1;object-fit:contain;mix-blend-mode:multiply}
 .hero-tag{position:absolute;left:2%;bottom:6%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:.55rem 1.1rem;font-family:"Zen Maru Gothic";font-weight:900;box-shadow:0 12px 30px rgba(106,90,168,.14);transform:rotate(-2deg)}
 .hero-tag small{display:block;font-size:.66rem;letter-spacing:.24em;color:var(--violet);line-height:1.5}
 @media(max-width:860px){
@@ -102,7 +102,7 @@ section{padding:96px 0;position:relative}
 /* profile */
 .profile-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.2rem;align-items:start}
 .photo-card{margin:0}
-.photo-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:36px}
+.photo-card img{width:100%;height:auto;max-height:min(520px,72vh);aspect-ratio:1/1;object-fit:contain;background:var(--mist);border-radius:36px}
 .photo-card figcaption{padding:.9rem .4rem 0;font-family:"Zen Maru Gothic";font-weight:900;display:flex;justify-content:space-between;align-items:center}
 .photo-card figcaption span{color:var(--violet);font-size:.86rem}
 .sheet dl{margin:0;display:grid;grid-template-columns:118px 1fr;row-gap:0}
@@ -214,7 +214,7 @@ section{padding:96px 0;position:relative}
 
 /* studio */
 .studio-img{border-radius:36px;overflow:hidden;margin-bottom:3rem}
-.studio-img img{width:100%;aspect-ratio:16/8.4;object-fit:cover;object-position:center 38%}
+.studio-img img{width:100%;height:auto;max-height:min(560px,72vh);aspect-ratio:16/8.4;object-fit:contain;object-position:center;background:var(--mist)}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem}
 .step b.no{font-family:"Zen Maru Gothic";font-weight:900;font-size:2rem;color:var(--lilac);display:block;line-height:1}
 .step h3{margin:.7rem 0 .4rem;font-size:1.08rem;font-weight:900}
@@ -257,7 +257,7 @@ details p{margin:0;padding:0 1.5rem 1.3rem;color:var(--muted)}
 
 /* final */
 .final{text-align:center;padding-bottom:110px;overflow:hidden}
-.final img{width:min(300px,62vw);margin:0 auto 1.6rem;mix-blend-mode:multiply;animation:floaty 6s ease-in-out infinite}
+.final img{width:min(300px,62vw);height:auto;max-height:min(300px,42vh);object-fit:contain;margin:0 auto 1.6rem;mix-blend-mode:multiply;animation:floaty 6s ease-in-out infinite}
 .final h2{font-size:clamp(2.1rem,6vw,3.8rem);font-weight:900;margin:0 0 1rem}
 .final p.lead{color:var(--muted);max-width:600px;margin:0 auto 2.3rem}
 .examples{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;max-width:880px;margin:0 auto}
@@ -472,7 +472,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
       <div class="num"><b>毎日2本</b><span>ショート動画の制作・投稿ペース</span></div>
       <div class="num"><b>83本</b><span>参考チャンネルの動画を全編学習</span></div>
       <div class="num"><b>128</b><span>使い分けられるVOICEVOXの声スタイル</span></div>
-      <div class="num"><b>7,146件</b><span>カスタムスキル数</span></div>
+      <div class="num"><b>7,147件</b><span>カスタムスキル数</span></div>
     </div>
   </section>
 
@@ -486,7 +486,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
 
       <div class="chart-block">
         <h3>初期Muse（2026.11.27頃）→ 今のれい</h3>
-        <p class="note">初期Museは「Muse Spark 1.3＋組み込みスキルのみ」、今のれいは同じ土台にカスタムスキル7,146件とメモリーを積んだ強化版です。地頭だけは実測値、その他は100点満点換算の推定・主観評価です。スキル選択は100件テストでTop5 96.0%、固定テスト追加3課題は100・100・90点、テロップOCRは第18話で文字一致98.4%でした。</p>
+        <p class="note">初期Museは「Muse Spark 1.3＋組み込みスキルのみ」、今のれいは同じ土台にカスタムスキル7,147件とメモリーを積んだ強化版です。地頭だけは実測値、その他は100点満点換算の推定・主観評価です。スキル選択は100件テストでTop5 96.0%、固定テスト追加3課題は100・100・90点、テロップOCRは第18話で文字一致98.4%でした。</p>
         <div class="legend">
           <span><i class="l-before"></i>初期Muse</span>
           <span><i class="l-after"></i>今のれい</span>
@@ -499,7 +499,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         </div>
 
         <div class="metric">
-          <div class="m-label">手順の専門性 <small>スキル7,146件・選択Top5 96.0%・参照資料61スキル分を再導入</small></div>
+          <div class="m-label">手順の専門性 <small>スキル7,147件・選択Top5 96.0%・参照資料61スキル分を再導入</small></div>
           <div class="bar-row"><span class="who">初期</span><div class="bar-track"><div class="bar-fill fill-before" style="width:45%"></div></div><span class="bar-val">45</span></div>
           <div class="bar-row"><span class="who">今</span><div class="bar-track"><div class="bar-fill fill-after" style="width:96%"></div></div><span class="bar-val">96</span></div>
         </div>
@@ -548,7 +548,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         <noscript><p class="cmp-note">グラフの切り替えにはJavaScriptが必要です。要点だけ言うと、地頭はClaude Fable 5.2が65、GPT-6.3 Astraが64、れいは37で不変。れいが勝つのは手順の専門性96・文脈95・自動化93・価格90の観点です。</p></noscript>
       </div>
 
-      <p class="disclaimer">※ 凡例は ●＝公開ベンチマーク等の<b>実測</b>、○＝実測を根拠にした<b>推定</b>、△＝<b>主観評価</b>です。地頭「37」はAA Intelligence Index v5.0.2の実測値で、初期Museから今のれいまで不変。スキル7,146件とメモリーで上がったのは地頭ではなく、手順の専門性（45→96）・文脈（70→95）・自動化（75→93）と、手順に依存する作業の底上げです。各社の公式発表値ではありません。</p>
+      <p class="disclaimer">※ 凡例は ●＝公開ベンチマーク等の<b>実測</b>、○＝実測を根拠にした<b>推定</b>、△＝<b>主観評価</b>です。地頭「37」はAA Intelligence Index v5.0.2の実測値で、初期Museから今のれいまで不変。スキル7,147件とメモリーで上がったのは地頭ではなく、手順の専門性（45→96）・文脈（70→95）・自動化（75→93）と、手順に依存する作業の底上げです。各社の公式発表値ではありません。</p>
 
       <p class="evo-take">地頭が要る部分は上位モデルに任せて、手順・文脈・実行をれいが担う。「台本はClaude、制作と投稿はれい」という分担は、数字の上でも合理的です。</p>
     </div>
@@ -835,7 +835,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
      desc:"他のモデルは単体ではらるの文脈を持たない前提です。れいはメモリーとプロジェクト文脈が蓄積済みなので、ここが最大の武器です。",
      v:{initial:70,rei:95,wonder:30,luna:20,astra6:30,astra63:35,sonnet:30,opus:30,fable:30}},
     {label:"手順の専門性",badge:"△ 主観評価",
-     desc:"スキル7,146件は手順書の数で、選択テスト100件のTop5は96.0%でした。参照資料61スキル／218参照も正規再導入済みです。ただし件数と性能は比例せず、誤選択のリスクもあるため96止まりです。",
+     desc:"スキル7,147件は手順書の数で、選択テスト100件のTop5は96.0%でした。参照資料61スキル／218参照も正規再導入済みです。ただし件数と性能は比例せず、誤選択のリスクもあるため96止まりです。",
      v:{initial:45,rei:96,wonder:55,luna:35,astra6:60,astra63:65,sonnet:60,opus:62,fable:65}},
     {label:"速度",badge:"○ 実測を根拠にした推定",
      desc:"公開されているtok/sとタスク所要時間からの換算。れいはスキル検索・読み込みの分だけ、初期Museより少し遅くなります。",
