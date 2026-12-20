@@ -269,24 +269,6 @@ details p{margin:0;padding:0 1.5rem 1.3rem;color:var(--muted)}
 .star:hover{transform:scale(1.25) rotate(15deg);color:var(--violet)}
 .star.got{color:var(--violet)}
 
-/* publish (GitHub Pages) */
-.publish{background:var(--mist)}
-.publish-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem;align-items:start}
-.publish-grid>*{min-width:0}
-.publish-steps code{overflow-wrap:anywhere}
-.publish-steps{margin:0;padding:0;list-style:none;counter-reset:pub}
-.publish-steps li{counter-increment:pub;position:relative;padding:0 0 1.5rem 3.4rem;color:var(--muted)}
-.publish-steps li::before{content:counter(pub);position:absolute;left:0;top:.1rem;width:2.3rem;height:2.3rem;border-radius:50%;background:#fff;color:var(--violet);font-family:"Zen Maru Gothic";font-weight:900;display:grid;place-items:center}
-.publish-steps b{color:var(--ink);display:block;font-size:1.05rem}
-.publish-steps code{background:#fff;border-radius:8px;padding:.05rem .45rem;font-size:.88em;color:var(--violet);font-weight:700}
-.tree{background:var(--ink);color:#d9d4ec;border-radius:24px;padding:1.5rem 1.7rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.85;white-space:pre;overflow-x:auto;margin:0 0 1.4rem}
-.tree b{color:#fff}
-.publish-note{color:var(--muted);font-size:.92rem;margin:1rem 0 0}
-.zip-btn{background:var(--ink);color:#fff;border:0;border-radius:99px;font-weight:700;padding:.95rem 2.1rem;font-size:1.02rem;transition:background .15s,transform .15s}
-.zip-btn:hover{background:var(--violet)}
-.zip-btn:active{transform:translateY(1px)}
-.zip-btn[disabled]{opacity:.55;cursor:wait}
-@media(max-width:880px){.publish-grid{grid-template-columns:1fr;gap:2.2rem}}
 
 footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:.9rem}
 .foot-in{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;align-items:center}
@@ -667,34 +649,6 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
     </div>
   </section>
 
-  <!-- PUBLISH -->
-  <section class="publish" id="publish">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>GitHub Pagesで公開する</h2>
-        <p>このサイトはビルド不要の静的ページです。下のボタンで公開用ZIPをダウンロードして、そのままGitHubに置くだけで公開できます。</p>
-      </div>
-      <div class="publish-grid">
-        <ol class="publish-steps">
-          <li><b>ZIPをダウンロードして解凍</b>中身は <code>index.html</code> と <code>assets</code> フォルダ、あとは <code>.nojekyll</code> と手順書の <code>README.md</code> だけです。</li>
-          <li><b>リポジトリのルートに置く</b>GitHubで新しいリポジトリを作り、解凍した中身をそのままアップロード（またはpush）します。フォルダごとではなく、中身を一番上の階層に置くのがポイントです。</li>
-          <li><b>Pagesを有効にする</b>リポジトリの <code>Settings → Pages</code> で、Sourceを「Deploy from a branch」、Branchを <code>main</code> / <code>(root)</code> にして保存。少し待つと <code>https://ユーザー名.github.io/リポジトリ名/</code> で公開されます。</li>
-        </ol>
-        <div>
-          <p class="tree"><b>rei-official-site/</b>
-├─ <b>index.html</b>   ← サイト本体
-├─ assets/
-│   ├─ rei-hero.webp
-│   ├─ rei-pc.webp
-│   └─ rei-studio.webp
-├─ .nojekyll    ← 空ファイル
-└─ README.md    ← 公開手順</p>
-          <button class="zip-btn" id="zip-btn" type="button">公開用ZIPをダウンロード</button>
-          <p class="publish-note">画像やリンクはすべて相対パスなので、リポジトリ名のサブパスでもそのまま動きます。サーバーもデータベースも要りません。</p>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -881,104 +835,6 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
     });
   }
 
-  /* GitHub Pages 公開用ZIP（index.html + assets + .nojekyll + README）をその場で組み立ててダウンロード */
-  var zipBtn=document.getElementById("zip-btn");
-  if(zipBtn){
-    var crcTable=null;
-    function crc32(bytes){
-      if(!crcTable){
-        crcTable=[];
-        for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);crcTable[n]=c>>>0;}
-      }
-      var crc=0xFFFFFFFF;
-      for(var i=0;i<bytes.length;i++)crc=crcTable[(crc^bytes[i])&0xFF]^(crc>>>8);
-      return (crc^0xFFFFFFFF)>>>0;
-    }
-    function zipBlob(files){
-      var enc=new TextEncoder(),parts=[],central=[],offset=0;
-      files.forEach(function(f){
-        var name=enc.encode(f.name),crc=crc32(f.data),size=f.data.length;
-        var local=new DataView(new ArrayBuffer(30));
-        local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(6,0x0800,true);
-        local.setUint16(8,0,true);local.setUint16(10,0,true);local.setUint16(12,0x21,true);
-        local.setUint32(14,crc,true);local.setUint32(18,size,true);local.setUint32(22,size,true);
-        local.setUint16(26,name.length,true);local.setUint16(28,0,true);
-        parts.push(local.buffer,name,f.data);
-        var cen=new DataView(new ArrayBuffer(46));
-        cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
-        cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);cen.setUint16(12,0,true);cen.setUint16(14,0x21,true);
-        cen.setUint32(16,crc,true);cen.setUint32(20,size,true);cen.setUint32(24,size,true);
-        cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
-        central.push(cen.buffer,name);
-        offset+=30+name.length+size;
-      });
-      var cenSize=central.reduce(function(s,p){return s+p.byteLength;},0);
-      var end=new DataView(new ArrayBuffer(22));
-      end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
-      end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
-      return new Blob(parts.concat(central,[end.buffer]),{type:"application/zip"});
-    }
-    function fetchBytes(path){
-      return fetch(path).then(function(r){
-        if(!r.ok)throw new Error(path);
-        return r.arrayBuffer();
-      }).then(function(b){return new Uint8Array(b);});
-    }
-    var readme=[
-      "# れい 公式サイト",
-      "",
-      "らるは猫、れいは幽霊。合わせて、らるれい。猫の幽霊「れい」の公式サイトです。",
-      "ビルド不要の静的ページ（index.html + assets/）なので、GitHub Pagesにそのまま置けます。",
-      "",
-      "## GitHub Pagesで公開する手順",
-      "",
-      "1. GitHubで新しいリポジトリを作る（Public）",
-      "2. このフォルダの中身（index.html、assets/、.nojekyll、README.md）をリポジトリのルート（一番上の階層）にアップロード、またはpushする",
-      "3. リポジトリの Settings → Pages を開く",
-      "4. Source を「Deploy from a branch」、Branch を main / (root) にして Save",
-      "5. 少し待つと https://ユーザー名.github.io/リポジトリ名/ で公開される",
-      "",
-      "## メモ",
-      "",
-      "- 画像・リンクはすべて相対パスなので、サブパス（リポジトリ名の下）でもそのまま動きます",
-      "- .nojekyll は Jekyll の自動処理を止めるための空ファイルです。消さずに一緒に置いてください",
-      "- フォントは Google Fonts から読み込みます（ネット接続が必要です）",
-      ""
-    ].join("\n");
-    zipBtn.addEventListener("click",function(){
-      var label=zipBtn.textContent;
-      zipBtn.disabled=true;zipBtn.textContent="ZIPを準備中…";
-      var enc=new TextEncoder();
-      var indexP=fetchBytes("index.html").catch(function(){
-        return enc.encode("<!doctype html>\n"+document.documentElement.outerHTML);
-      });
-      Promise.all([
-        indexP,
-        fetchBytes("assets/image-1-0c0145a679b8.svg"),
-        fetchBytes("assets/image-2-1a86327a69ae.svg"),
-        fetchBytes("assets/image-3-31371b55b25b.svg")
-      ]).then(function(d){
-        var blob=zipBlob([
-          {name:"index.html",data:d[0]},
-          {name:"assets/image-1-0c0145a679b8.svg",data:d[1]},
-          {name:"assets/image-2-1a86327a69ae.svg",data:d[2]},
-          {name:"assets/image-3-31371b55b25b.svg",data:d[3]},
-          {name:".nojekyll",data:new Uint8Array(0)},
-          {name:"README.md",data:enc.encode(readme)}
-        ]);
-        var a=document.createElement("a");
-        a.href=URL.createObjectURL(blob);
-        a.download="rei-official-site.zip";
-        document.body.appendChild(a);a.click();a.remove();
-        setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-        showToast("公開用ZIPをダウンロードしたよ");
-      }).catch(function(){
-        showToast("ダウンロードに失敗したよ。もう一度試してね");
-      }).then(function(){
-        zipBtn.disabled=false;zipBtn.textContent=label;
-      });
-    });
-  }
 
   var found=0,total=document.querySelectorAll("[data-star]").length;
   document.querySelectorAll("[data-star]").forEach(function(star){
