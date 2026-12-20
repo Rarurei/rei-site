@@ -301,11 +301,12 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
   .hero-stats{gap:.6rem 1.1rem;margin-top:1.5rem;font-size:.84rem}
   .hero-art{max-width:252px}
   .hero-art figure{padding:6% 5% 2%}
-  .hero-art img{max-height:248px}
+  img{width:auto;height:auto;max-width:100%;max-height:min(280px,40svh);object-fit:contain;margin-inline:auto}
+  .hero-art img{width:auto;height:auto;aspect-ratio:auto;max-width:100%;max-height:min(248px,38svh);object-fit:contain;margin:0 auto}
   .hero-tag{display:none}
   .big-statement{font-size:1.35rem;line-height:1.6}
   .photo-card{max-width:296px;margin:0 auto}
-  .photo-card img{aspect-ratio:4/3;max-height:252px;border-radius:24px}
+  .photo-card img{width:auto;height:auto;aspect-ratio:auto;max-width:100%;max-height:min(252px,38svh);object-fit:contain;margin:0 auto;border-radius:24px;background:var(--mist)}
   .quote-box{padding:1.15rem 1.25rem;border-radius:22px}
   .quote-box p{font-size:1.08rem}
   .num{padding:1.35rem .7rem}
@@ -315,13 +316,13 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
   .row{padding:1.25rem .1rem;gap:.85rem}
   .row .icon{width:44px;height:44px}
   .row h3{font-size:1.12rem}
-  .studio-img{border-radius:24px;margin-bottom:1.9rem}
-  .studio-img img{aspect-ratio:16/10;max-height:228px}
+  .studio-img{border-radius:24px;margin-bottom:1.9rem;background:var(--mist)}
+  .studio-img img{width:auto;height:auto;aspect-ratio:auto;max-width:100%;max-height:min(228px,35svh);object-fit:contain;object-position:center;margin:0 auto}
   .work{padding:1.25rem 1.1rem;border-radius:22px;gap:1rem}
   .work .go{width:40px;height:40px;font-size:1.05rem}
   .tl li{padding:0 0 1.6rem 2.3rem}
   .final{padding-bottom:68px}
-  .final img{width:min(186px,47vw);margin-bottom:1.1rem}
+  .final img{width:min(186px,47vw);height:auto;max-height:min(186px,30svh);object-fit:contain;margin-bottom:1.1rem}
   .final h2{font-size:1.85rem}
   .example{padding:.65rem 1rem}
   .star{width:36px;height:36px;font-size:1.05rem;opacity:.75}
