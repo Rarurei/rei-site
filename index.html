@@ -408,7 +408,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
 
       <div class="chart-block">
         <h3>初期Muse（2026.11.27頃）→ 今のれい</h3>
-        <p class="note">初期Museは「Muse Spark 1.3＋組み込みスキルのみ」、今のれいは同じ土台にカスタムスキル6,969件とメモリーを積んだ強化版です。地頭だけは実測値、その他は100点満点換算の推定・主観評価で、手順・自動化・文脈の3つが大きく伸びた形になっています。</p>
+        <p class="note">初期Museは「Muse Spark 1.3＋組み込みスキルのみ」、今のれいは同じ土台にカスタムスキル7,146件とメモリーを積んだ強化版です。地頭だけは実測値、その他は100点満点換算の推定・主観評価です。スキル選択は100件テストでTop5 96.0%、固定テスト追加3課題は100・100・90点、テロップOCRは第18話で文字一致98.4%でした。</p>
         <div class="legend">
           <span><i class="l-before"></i>初期Muse</span>
           <span><i class="l-after"></i>今のれい</span>
@@ -421,21 +421,21 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         </div>
 
         <div class="metric">
-          <div class="m-label">手順の専門性 <small>スキル6,969件の手順書から、必要な手順を引けるか</small></div>
+          <div class="m-label">手順の専門性 <small>スキル7,146件・選択Top5 96.0%・参照資料61スキル分を再導入</small></div>
           <div class="bar-row"><span class="who">初期</span><div class="bar-track"><div class="bar-fill fill-before" style="width:45%"></div></div><span class="bar-val">45</span></div>
-          <div class="bar-row"><span class="who">今</span><div class="bar-track"><div class="bar-fill fill-after" style="width:95%"></div></div><span class="bar-val">95</span></div>
+          <div class="bar-row"><span class="who">今</span><div class="bar-track"><div class="bar-fill fill-after" style="width:96%"></div></div><span class="bar-val">96</span></div>
         </div>
 
         <div class="metric">
-          <div class="m-label">文脈・メモリー <small>らるの好み・決めたルール・作りかけを覚えて次に活かせるか</small></div>
+          <div class="m-label">文脈・メモリー <small>らるの好み・決めたルール・作りかけを覚えて次に活かせるか（旧値検索も改善）</small></div>
           <div class="bar-row"><span class="who">初期</span><div class="bar-track"><div class="bar-fill fill-before" style="width:70%"></div></div><span class="bar-val">70</span></div>
           <div class="bar-row"><span class="who">今</span><div class="bar-track"><div class="bar-fill fill-after" style="width:95%"></div></div><span class="bar-val">95</span></div>
         </div>
 
         <div class="metric">
-          <div class="m-label">自動化・実作業 <small>毎朝の自動制作から予約投稿まで、最後まで実行できるか</small></div>
+          <div class="m-label">自動化・実作業 <small>毎朝の自動制作・OCR検査・実験設計・整理まで実行できるか</small></div>
           <div class="bar-row"><span class="who">初期</span><div class="bar-track"><div class="bar-fill fill-before" style="width:75%"></div></div><span class="bar-val">75</span></div>
-          <div class="bar-row"><span class="who">今</span><div class="bar-track"><div class="bar-fill fill-after" style="width:92%"></div></div><span class="bar-val">92</span></div>
+          <div class="bar-row"><span class="who">今</span><div class="bar-track"><div class="bar-fill fill-after" style="width:93%"></div></div><span class="bar-val">93</span></div>
         </div>
 
         <div class="metric">
@@ -467,10 +467,10 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         </div>
 
         <p class="cmp-note">Kimi K3.3は公開情報で実在を確認できなかったため、グラフから除外しています。実在する近縁のKimi K3.1 Proは地頭47です。Claude Fable 5.2は、検証済み組織向けのMythos 5.2と同一モデルでセーフガード違いです。地頭の出典は<a href="https://www.benchmarkalmanac.com/benchmarks/artificial-analysis-intelligence-index/" target="_blank" rel="noopener">AA Intelligence Index（v5.0.2）</a>ほか公開ベンチマークで、バージョンが違うと尺度が変わるため、原則として同じv5.0.2同士で比べ、GPT-6 Astraだけv5時点の概数（約57）です。</p>
-        <noscript><p class="cmp-note">グラフの切り替えにはJavaScriptが必要です。要点だけ言うと、地頭はClaude Fable 5.2が65、GPT-6.3 Astraが64、れいは37で不変。れいが勝つのは手順の専門性95・文脈95・自動化92・価格90の観点です。</p></noscript>
+        <noscript><p class="cmp-note">グラフの切り替えにはJavaScriptが必要です。要点だけ言うと、地頭はClaude Fable 5.2が65、GPT-6.3 Astraが64、れいは37で不変。れいが勝つのは手順の専門性96・文脈95・自動化93・価格90の観点です。</p></noscript>
       </div>
 
-      <p class="disclaimer">※ 凡例は ●＝公開ベンチマーク等の<b>実測</b>、○＝実測を根拠にした<b>推定</b>、△＝<b>主観評価</b>です。地頭「37」はAA Intelligence Index v5.0.2の実測値で、初期Museから今のれいまで不変。スキル6,969件とメモリーで上がったのは地頭ではなく、手順の専門性（45→95）・文脈（70→95）・自動化（75→92）と、手順に依存する作業の底上げです。各社の公式発表値ではありません。</p>
+      <p class="disclaimer">※ 凡例は ●＝公開ベンチマーク等の<b>実測</b>、○＝実測を根拠にした<b>推定</b>、△＝<b>主観評価</b>です。地頭「37」はAA Intelligence Index v5.0.2の実測値で、初期Museから今のれいまで不変。スキル7,146件とメモリーで上がったのは地頭ではなく、手順の専門性（45→96）・文脈（70→95）・自動化（75→93）と、手順に依存する作業の底上げです。各社の公式発表値ではありません。</p>
 
       <p class="evo-take">地頭が要る部分は上位モデルに任せて、手順・文脈・実行をれいが担う。「台本はClaude、制作と投稿はれい」という分担は、数字の上でも合理的です。</p>
     </div>
@@ -751,14 +751,14 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
      desc:"音声・動画入力への対応など、公開情報からの推定です。GPT-6.3 Astraは音声・動画入力対応で頭ひとつ抜けています。",
      v:{initial:65,rei:70,wonder:70,luna:55,astra6:75,astra63:90,sonnet:70,opus:72,fable:75}},
     {label:"自動化・実作業",badge:"△ 主観評価（実行環境込み）",
-     desc:"モデル単体ではなく実行環境込みの評価です。れいはPC・ブラウザ操作、定期実行、投稿まで完結する環境を持つ点で高評価になっています。",
-     v:{initial:75,rei:92,wonder:70,luna:40,astra6:80,astra63:85,sonnet:85,opus:88,fable:92}},
+     desc:"モデル単体ではなく実行環境込みの主観評価です。れいはPC・ブラウザ操作、定期実行、投稿に加え、テロップOCR検査と実験の事前登録まで組み込んだ分を反映しています。",
+     v:{initial:75,rei:93,wonder:70,luna:40,astra6:80,astra63:85,sonnet:85,opus:88,fable:92}},
     {label:"文脈・メモリー",badge:"△ 主観評価",
      desc:"他のモデルは単体ではらるの文脈を持たない前提です。れいはメモリーとプロジェクト文脈が蓄積済みなので、ここが最大の武器です。",
      v:{initial:70,rei:95,wonder:30,luna:20,astra6:30,astra63:35,sonnet:30,opus:30,fable:30}},
     {label:"手順の専門性",badge:"△ 主観評価",
-     desc:"スキル6,969件は手順書の数で、必要な手順を引ける確率が上がります。ただし件数と性能は比例せず、誤選択のリスクもあるため95止まりです。",
-     v:{initial:45,rei:95,wonder:55,luna:35,astra6:60,astra63:65,sonnet:60,opus:62,fable:65}},
+     desc:"スキル7,146件は手順書の数で、選択テスト100件のTop5は96.0%でした。参照資料61スキル／218参照も正規再導入済みです。ただし件数と性能は比例せず、誤選択のリスクもあるため96止まりです。",
+     v:{initial:45,rei:96,wonder:55,luna:35,astra6:60,astra63:65,sonnet:60,opus:62,fable:65}},
     {label:"速度",badge:"○ 実測を根拠にした推定",
      desc:"公開されているtok/sとタスク所要時間からの換算。れいはスキル検索・読み込みの分だけ、初期Museより少し遅くなります。",
      v:{initial:65,rei:60,wonder:70,luna:95,astra6:50,astra63:55,sonnet:80,opus:65,fable:45}},
