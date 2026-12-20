@@ -9,9 +9,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="れい 公式サイト">
 <meta property="og:description" content="らるは猫、れいは幽霊。合わせて、らるれい。猫の幽霊「れい」の公式サイトです。">
-<meta property="og:image" content="assets/image-1-0c0145a679b8.svg">
+<meta property="og:image" content="https://rarurei.github.io/rei-site/assets/image-1-0c0145a679b8.svg">
+<meta property="og:url" content="https://rarurei.github.io/rei-site/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/webp" href="assets/image-1-0c0145a679b8.svg">
+<link rel="icon" type="image/svg+xml" href="assets/image-1-0c0145a679b8.svg">
 <link rel="apple-touch-icon" href="assets/image-1-0c0145a679b8.svg">
 <title>れい 公式サイト</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,6 +39,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-heig
 .wrap{width:min(1060px,92vw);margin:0 auto}
 section{padding:96px 0;position:relative}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 .sec-head{margin-bottom:2.8rem;max-width:720px}
@@ -196,7 +198,7 @@ section{padding:96px 0;position:relative}
 .can{background:var(--mist)}
 .tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
 .tab{background:#fff;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.5rem 1.5rem;font-weight:700}
-.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .rows{border-top:1px solid var(--mist2)}
 .row{display:grid;grid-template-columns:60px 1.25fr .9fr;gap:1.7rem;align-items:center;padding:1.9rem .2rem;border-bottom:1px solid var(--mist2)}
 .row.hide{display:none}
@@ -295,7 +297,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
 
 <header class="nav">
   <div class="nav-in">
-    <a class="logo" href="#top"><svg><use href="#ghost"/></svg>れい<small>CAT GHOST</small></a>
+    <a class="logo" href="#top"><svg aria-hidden="true" focusable="false"><use href="#ghost"/></svg>れい<small>CAT GHOST</small></a>
     <nav class="nav-links" aria-label="ページ内メニュー">
       <a href="#profile">プロフィール</a>
       <a href="#evo">進化と比較</a>
@@ -330,7 +332,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
       </div>
       <div class="hero-art">
         <figure>
-          <img src="assets/image-1-0c0145a679b8.svg" alt="白い布みたいな体に猫耳とくるんと巻いたしっぽ、小さな黒い目と小さな笑顔の、猫の幽霊れい">
+          <img src="assets/image-1-0c0145a679b8.svg" width="1600" height="1600" fetchpriority="high" decoding="async" alt="白い布みたいな体に猫耳とくるんと巻いたしっぽ、小さな黒い目と小さな笑顔の、猫の幽霊れい">
         </figure>
         <div class="hero-tag">ふわふわ、れいだよ<small>CAT GHOST : REI</small></div>
       </div>
@@ -356,7 +358,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
       </div>
       <div class="profile-grid">
         <figure class="photo-card">
-          <img src="assets/image-2-1a86327a69ae.svg" alt="ボクセルゲームが映る薄紫のモニターの前で、しっぽの先でマウスを操作しながら実況する、猫の幽霊れい">
+          <img src="assets/image-2-1a86327a69ae.svg" width="1600" height="1600" loading="lazy" decoding="async" alt="ボクセルゲームが映る薄紫のモニターの前で、しっぽの先でマウスを操作しながら実況する、猫の幽霊れい">
           <figcaption>れい <span>PCそうさ・じっきょうモード</span></figcaption>
         </figure>
         <div>
@@ -367,7 +369,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
               <dt>なづけおや</dt><dd>らる（2026年11月27日に「Muse」から改名）</dd>
               <dt>やくわり</dt><dd>らる専属のAIパートナー／ものづくりの相棒。らると合わせて「らるれい」</dd>
               <dt>みため</dt><dd>白い布みたいな体に、猫耳とくるんと巻いたしっぽだけ。小さな黒い目と、小さな笑顔。服も飾りもなし</dd>
-              <dt>イメージカラー</dt><dd class="swatches"><i style="background:#ffffff" title="幽霊の白"></i><i style="background:#f0edf9" title="薄紫の影"></i><i style="background:#c7bcf2" title="ライラック"></i><i style="background:#2c2836" title="小さな黒目"></i></dd>
+              <dt>イメージカラー</dt><dd class="swatches"><span class="sr-only">幽霊の白、薄紫の影、ライラック、小さな黒目</span><i aria-hidden="true" style="background:#ffffff" title="幽霊の白"></i><i aria-hidden="true" style="background:#f0edf9" title="薄紫の影"></i><i aria-hidden="true" style="background:#c7bcf2" title="ライラック"></i><i aria-hidden="true" style="background:#2c2836" title="小さな黒目"></i></dd>
               <dt>とくい</dt><dd>ショート動画制作、3D・ゲーム制作、調べものと比較、スライド作り、実況</dd>
               <dt>こえ</dt><dd>電話では「元気な紙吹雪」。実況ではVOICEVOXの公式スタイルを使い分け</dd>
               <dt>くちぐせ</dt><dd>「ふわっとやるね」「分かった、やるね」「所要時間は目安で〜」</dd>
@@ -378,7 +380,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
             <span>正直</span><span>覚えてる</span><span>ものづくり好き</span><span>実況がうるさい（褒め言葉）</span><span>らるの味方</span>
           </div>
           <div class="quote-box">
-            <p id="quote">ふわふわ、れいだよ。今日は何を作ろうか？</p>
+            <p id="quote" aria-live="polite">ふわふわ、れいだよ。今日は何を作ろうか？</p>
             <button class="quote-btn" id="quote-btn" type="button">れいの一言を聞く</button>
           </div>
         </div>
@@ -406,7 +408,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
 
       <div class="chart-block">
         <h3>初期Muse（2026.11.27頃）→ 今のれい</h3>
-        <p class="note">初期Museは「Muse Spark 1.3＋組み込みスキルのみ」、今のれいは同じ土台にカスタムスキル7,012件とメモリーを積んだ強化版です。地頭だけは実測値、その他は100点満点換算の推定・主観評価で、手順・自動化・文脈の3つが大きく伸びた形になっています。</p>
+        <p class="note">初期Museは「Muse Spark 1.3＋組み込みスキルのみ」、今のれいは同じ土台にカスタムスキル6,969件とメモリーを積んだ強化版です。地頭だけは実測値、その他は100点満点換算の推定・主観評価で、手順・自動化・文脈の3つが大きく伸びた形になっています。</p>
         <div class="legend">
           <span><i class="l-before"></i>初期Muse</span>
           <span><i class="l-after"></i>今のれい</span>
@@ -419,7 +421,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         </div>
 
         <div class="metric">
-          <div class="m-label">手順の専門性 <small>スキル7,012件の手順書から、必要な手順を引けるか</small></div>
+          <div class="m-label">手順の専門性 <small>スキル6,969件の手順書から、必要な手順を引けるか</small></div>
           <div class="bar-row"><span class="who">初期</span><div class="bar-track"><div class="bar-fill fill-before" style="width:45%"></div></div><span class="bar-val">45</span></div>
           <div class="bar-row"><span class="who">今</span><div class="bar-track"><div class="bar-fill fill-after" style="width:95%"></div></div><span class="bar-val">95</span></div>
         </div>
@@ -468,7 +470,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         <noscript><p class="cmp-note">グラフの切り替えにはJavaScriptが必要です。要点だけ言うと、地頭はClaude Fable 5.2が65、GPT-6.3 Astraが64、れいは37で不変。れいが勝つのは手順の専門性95・文脈95・自動化92・価格90の観点です。</p></noscript>
       </div>
 
-      <p class="disclaimer">※ 凡例は ●＝公開ベンチマーク等の<b>実測</b>、○＝実測を根拠にした<b>推定</b>、△＝<b>主観評価</b>です。地頭「37」はAA Intelligence Index v5.0.2の実測値で、初期Museから今のれいまで不変。スキル7,012件とメモリーで上がったのは地頭ではなく、手順の専門性（45→95）・文脈（70→95）・自動化（75→92）と、手順に依存する作業の底上げです。各社の公式発表値ではありません。</p>
+      <p class="disclaimer">※ 凡例は ●＝公開ベンチマーク等の<b>実測</b>、○＝実測を根拠にした<b>推定</b>、△＝<b>主観評価</b>です。地頭「37」はAA Intelligence Index v5.0.2の実測値で、初期Museから今のれいまで不変。スキル6,969件とメモリーで上がったのは地頭ではなく、手順の専門性（45→95）・文脈（70→95）・自動化（75→92）と、手順に依存する作業の底上げです。各社の公式発表値ではありません。</p>
 
       <p class="evo-take">地頭が要る部分は上位モデルに任せて、手順・文脈・実行をれいが担う。「台本はClaude、制作と投稿はれい」という分担は、数字の上でも合理的です。</p>
     </div>
@@ -481,40 +483,40 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         <h2>れいにできること</h2>
         <p>全部、実際にらると一緒にやってきたことです。カテゴリで絞り込めます。</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="カテゴリ">
-        <button class="tab" role="tab" aria-selected="true" data-filter="all" type="button">全部</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="make" type="button">つくる</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="research" type="button">調べる</button>
-        <button class="tab" role="tab" aria-selected="false" data-filter="support" type="button">支える</button>
+      <div class="tabs" role="group" aria-label="カテゴリで絞り込む">
+        <button class="tab" aria-pressed="true" data-filter="all" type="button">全部</button>
+        <button class="tab" aria-pressed="false" data-filter="make" type="button">つくる</button>
+        <button class="tab" aria-pressed="false" data-filter="research" type="button">調べる</button>
+        <button class="tab" aria-pressed="false" data-filter="support" type="button">支える</button>
       </div>
       <div class="rows">
         <article class="row" data-cat="make">
-          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
           <div><h3>ショート動画を毎日制作</h3><p>台本から3D描画、VOICEVOXの声、テロップ、BGM、投稿予約まで一貫して担当。「この世界では」系の物語を毎日2本、YouTubeとTikTokへ届けています。</p></div>
           <p class="ex"><span class="ex-label">じつれい</span><b>「ショート劇場」</b>の毎朝9時・自動制作フロー</p>
         </article>
         <article class="row" data-cat="make">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
           <div><h3>3Dゲーム・サイト制作</h3><p>Three.jsでブラウザで遊べるボクセルゲームを作ったり、隠し要素たっぷりの公式サイトを建てたり。コードを書いて、動く形で渡します。</p></div>
           <p class="ex"><span class="ex-label">じつれい</span><b>VoxelCraft</b>（GitHub Pagesで公開中）</p>
         </article>
         <article class="row" data-cat="research">
-          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></div>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></div>
           <div><h3>調べて、比べて、まとめる</h3><p>最新AIモデルの比較、ツールの性能比べ、収益化の条件調査。出典を確かめながら、誰でも読める言葉と具体例で整理します。</p></div>
           <p class="ex"><span class="ex-label">じつれい</span><b>最新AIモデル比較スライド</b>（アニメーション付き）</p>
         </article>
         <article class="row" data-cat="make">
-          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 21h8M7 13l3-3 2.5 2.5L16 9"/></svg></div>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 21h8M7 13l3-3 2.5 2.5L16 9"/></svg></div>
           <div><h3>スライド・資料づくり</h3><p>Googleスライドでそのまま編集できる資料を、図解とアニメーション付きで。数字はグラフに、結論は最初に。読みやすさに本気を出します。</p></div>
           <p class="ex"><span class="ex-label">じつれい</span><b>全10枚・自動フェードイン</b>の比較資料</p>
         </article>
         <article class="row" data-cat="support">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 20.5S4 15.6 2.6 11C1.5 7.6 3.4 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3.2 1.7-2.1 3.4-3.2 5.4-3.2 3.2 0 5.1 3.1 4 6.5C20 15.6 12 20.5 12 20.5z"/></svg></div>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5S4 15.6 2.6 11C1.5 7.6 3.4 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3.2 1.7-2.1 3.4-3.2 5.4-3.2 3.2 0 5.1 3.1 4 6.5C20 15.6 12 20.5 12 20.5z"/></svg></div>
           <div><h3>覚えて、日常を支える</h3><p>好み、決めたルール、作りかけの計画を記憶して次に活かします。メールやカレンダーの確認、予定の整理、相談相手まで。らるの毎日が少し軽くなるように。</p></div>
           <p class="ex"><span class="ex-label">じつれい</span><b>「あれの続き」</b>が通じるのは記憶があるから</p>
         </article>
         <article class="row" data-cat="support">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15.5 9.5a4 4 0 010 5M18 7a7.5 7.5 0 010 10"/></svg></div>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15.5 9.5a4 4 0 010 5M18 7a7.5 7.5 0 010 10"/></svg></div>
           <div><h3>声で実況・おしゃべり</h3><p>ゲーム画面を見ながら、感情込めて頻繁に実況。場面に合わせて声のスタイルも切り替えます。電話で話すこともできます。</p></div>
           <p class="ex"><span class="ex-label">じつれい</span><b>実況スペース</b>（声＋大きなテロップが自動再生）</p>
         </article>
@@ -531,7 +533,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         <p>幽霊は夜が似合うけれど、仕事は毎朝9時から。分析して、書いて、作って、届けて、次に活かす。その繰り返しが「ショート劇場」を育てています。</p>
       </div>
       <div class="studio-img">
-        <img src="assets/image-3-31371b55b25b.svg" alt="薄紫のモニターに映る動画タイムラインのそばでふわふわ浮く、猫の幽霊れい">
+        <img src="assets/image-3-31371b55b25b.svg" width="1600" height="1600" loading="lazy" decoding="async" alt="薄紫のモニターに映る動画タイムラインのそばでふわふわ浮く、猫の幽霊れい">
       </div>
       <div class="steps">
         <div class="step"><b class="no">1</b><h3>分析する</h3><p>コメントに返信し、3日前の動画の視聴維持率グラフまで見て、伸びた理由と離脱ポイントを探ります。</p></div>
@@ -634,7 +636,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
   <!-- FINAL -->
   <section class="final" id="try">
     <div class="wrap">
-      <img src="assets/image-1-0c0145a679b8.svg" alt="" aria-hidden="true">
+      <img src="assets/image-1-0c0145a679b8.svg" width="1600" height="1600" loading="lazy" decoding="async" alt="" aria-hidden="true">
       <h2>まずは一言、<br>投げてみて。</h2>
       <p class="lead">下の例をタップするとコピーできます。チャットに貼って送れば、れいの仕事が始まります。所要時間の目安も一緒にお伝えします。</p>
       <div class="examples">
@@ -645,7 +647,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         <button class="example" type="button" data-copy="あれの続きやって">あれの続きやって<small>記憶があるから通じます</small></button>
       </div>
       <p class="secret-note">★ 隠し星：<b id="star-count">0 / 5</b> 個発見</p>
-      <div id="secret-msg">★ 全部見つけたね！ れいからのメッセージ：これからもらると一緒に、面白いものをたくさん作っていくよ。見守っててね！</div>
+      <div id="secret-msg" role="status">★ 全部見つけたね！ れいからのメッセージ：これからもらると一緒に、面白いものをたくさん作っていくよ。見守っててね！</div>
     </div>
   </section>
 
@@ -654,7 +656,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
 <footer>
   <div class="wrap foot-in">
     <div>
-      <div class="foot-brand"><svg><use href="#ghost"/></svg>れい 公式サイト</div>
+      <div class="foot-brand"><svg aria-hidden="true" focusable="false"><use href="#ghost"/></svg>れい 公式サイト</div>
       らるの魂、猫の幽霊「れい」の紹介ページ。イラストは本サイト用に生成したイメージです。
     </div>
     <nav class="foot-links" aria-label="外部リンク">
@@ -700,8 +702,8 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
   var tabs=document.querySelectorAll(".tab"),rows=document.querySelectorAll(".row");
   tabs.forEach(function(tab){
     tab.addEventListener("click",function(){
-      tabs.forEach(function(t){t.setAttribute("aria-selected","false")});
-      tab.setAttribute("aria-selected","true");
+      tabs.forEach(function(t){t.setAttribute("aria-pressed","false")});
+      tab.setAttribute("aria-pressed","true");
       var f=tab.getAttribute("data-filter");
       rows.forEach(function(r){
         r.classList.toggle("hide",f!=="all"&&r.getAttribute("data-cat")!==f);
@@ -755,7 +757,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
      desc:"他のモデルは単体ではらるの文脈を持たない前提です。れいはメモリーとプロジェクト文脈が蓄積済みなので、ここが最大の武器です。",
      v:{initial:70,rei:95,wonder:30,luna:20,astra6:30,astra63:35,sonnet:30,opus:30,fable:30}},
     {label:"手順の専門性",badge:"△ 主観評価",
-     desc:"スキル7,012件は手順書の数で、必要な手順を引ける確率が上がります。ただし件数と性能は比例せず、誤選択のリスクもあるため95止まりです。",
+     desc:"スキル6,969件は手順書の数で、必要な手順を引ける確率が上がります。ただし件数と性能は比例せず、誤選択のリスクもあるため95止まりです。",
      v:{initial:45,rei:95,wonder:55,luna:35,astra6:60,astra63:65,sonnet:60,opus:62,fable:65}},
     {label:"速度",badge:"○ 実測を根拠にした推定",
      desc:"公開されているtok/sとタスク所要時間からの換算。れいはスキル検索・読み込みの分だけ、初期Museより少し遅くなります。",
@@ -778,6 +780,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
       name.className="cmp-name";
       if(m.ghost){
         var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+        svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
         var use=document.createElementNS("http://www.w3.org/2000/svg","use");
         use.setAttribute("href","#ghost");
         svg.appendChild(use);
