@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="らるの魂みたいな存在、猫の幽霊「れい」の公式サイト。らるは猫、れいは幽霊、合わせてらるれい。動画制作、3D、調べものまで、覚えて考えて実際に手を動かす相棒を紹介します。">
-<meta name="theme-color" content="#f0edf9">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0edf9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17141f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="れい 公式サイト">
 <meta property="og:description" content="らるは猫、れいは幽霊。合わせて、らるれい。猫の幽霊「れい」の公式サイトです。">
@@ -281,6 +282,82 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
 .foot-links a:hover{color:#fff}
 #toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;font-weight:700;border:0;border-radius:99px;padding:.85rem 1.7rem;box-shadow:0 14px 34px rgba(44,40,54,.28);z-index:80;transition:transform .35s ease,opacity .35s ease,visibility .35s;max-width:92vw;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* スマホ最適化：画像と全体の大きさを適正化（2026-12-20） */
+@media(max-width:640px){
+  body{font-size:15px;line-height:1.75}
+  section{padding:54px 0}
+  .sec-head{margin-bottom:1.7rem}
+  .sec-head h2{font-size:1.55rem}
+  .sec-head p{margin-top:.6rem}
+  .hero{padding:92px 0 44px}
+  .hero-grid{gap:1.4rem}
+  .hero h1{font-size:clamp(3.6rem,19vw,5rem)}
+  .catch{font-size:1.28rem;margin:1rem 0 .6rem}
+  .equation{gap:.4rem;margin:1rem 0}
+  .equation span{padding:.4rem .8rem;font-size:.95rem;border-radius:14px}
+  .hero p.lead{margin-bottom:1.3rem}
+  .btn{padding:.68rem 1.25rem}
+  .hero-stats{gap:.6rem 1.1rem;margin-top:1.5rem;font-size:.84rem}
+  .hero-art{max-width:252px}
+  .hero-art figure{padding:6% 5% 2%}
+  .hero-art img{max-height:248px}
+  .hero-tag{display:none}
+  .big-statement{font-size:1.35rem;line-height:1.6}
+  .photo-card{max-width:296px;margin:0 auto}
+  .photo-card img{aspect-ratio:4/3;max-height:252px;border-radius:24px}
+  .quote-box{padding:1.15rem 1.25rem;border-radius:22px}
+  .quote-box p{font-size:1.08rem}
+  .num{padding:1.35rem .7rem}
+  .num b{font-size:1.55rem}
+  .chart-block{margin-bottom:2.4rem}
+  .chart-block h3{font-size:1.22rem}
+  .row{padding:1.25rem .1rem;gap:.85rem}
+  .row .icon{width:44px;height:44px}
+  .row h3{font-size:1.12rem}
+  .studio-img{border-radius:24px;margin-bottom:1.9rem}
+  .studio-img img{aspect-ratio:16/10;max-height:228px}
+  .work{padding:1.25rem 1.1rem;border-radius:22px;gap:1rem}
+  .work .go{width:40px;height:40px;font-size:1.05rem}
+  .tl li{padding:0 0 1.6rem 2.3rem}
+  .final{padding-bottom:68px}
+  .final img{width:min(186px,47vw);margin-bottom:1.1rem}
+  .final h2{font-size:1.85rem}
+  .example{padding:.65rem 1rem}
+  .star{width:36px;height:36px;font-size:1.05rem;opacity:.75}
+  footer{padding:2rem 0 calc(2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+
+/* ダークモード対策：画像が暗く沈まないよう明るい下地＋明度調整（2026-12-20） */
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#17141f;
+    --mist:#241f33;
+    --mist2:#332b4a;
+    --lilac:#a99ae0;
+    --violet:#c9bdf7;
+    --ink:#f2effa;
+    --muted:#b8b2cc;
+    --line:#3a3350;
+    color-scheme:dark;
+  }
+  .nav{background:rgba(23,20,31,.9)}
+  .nav-cta,.btn-main,.quote-btn,.equation .eq-result,
+  .tab[aria-pressed="true"],.cmp-chip[aria-pressed="true"]{background:#6a5aa8;color:#fff!important;border-color:#6a5aa8}
+  .btn{border-color:var(--lilac)}
+  .btn-sub{color:var(--ink)}
+  .numbers,footer{background:#100d18}
+  .num span{color:var(--lilac)}
+  .tab,.cmp-chip,.row .icon,.row .ex,.work,details,.example{background:#241f33}
+  .hero-tag{background:#2c2542}
+  img{filter:brightness(1.07) saturate(1.03)}
+  .hero-art figure{background:radial-gradient(circle at 50% 42%,#f4f1fd 0%,#e3dcf8 72%,#d5cbf3 100%)}
+  .photo-card img,.studio-img img{background:#e9e4fb}
+  .final img{mix-blend-mode:normal;background:radial-gradient(circle at 50% 45%,#f4f1fd 0%,#e0d8f7 78%);border-radius:46% 54% 52% 48%/42% 44% 56% 58%;padding:14px}
+  #toast{background:#6a5aa8;color:#fff}
+  .bar-track,.cmp-track{background:var(--mist2)}
+  .cmp-fill{background:#6f6788}
+}
 </style>
 </head>
 <body>
