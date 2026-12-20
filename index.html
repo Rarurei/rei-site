@@ -406,7 +406,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
 
       <div class="chart-block">
         <h3>初期Muse（2026.11.27頃）→ 今のれい</h3>
-        <p class="note">初期Museは「Muse Spark 1.3＋組み込みスキルのみ」、今のれいは同じ土台にカスタムスキル1,934件とメモリーを積んだ強化版です。地頭だけは実測値、その他は100点満点換算の推定・主観評価で、手順・自動化・文脈の3つが大きく伸びた形になっています。</p>
+        <p class="note">初期Museは「Muse Spark 1.3＋組み込みスキルのみ」、今のれいは同じ土台にカスタムスキル7,012件とメモリーを積んだ強化版です。地頭だけは実測値、その他は100点満点換算の推定・主観評価で、手順・自動化・文脈の3つが大きく伸びた形になっています。</p>
         <div class="legend">
           <span><i class="l-before"></i>初期Muse</span>
           <span><i class="l-after"></i>今のれい</span>
@@ -419,7 +419,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         </div>
 
         <div class="metric">
-          <div class="m-label">手順の専門性 <small>スキル1,934件の手順書から、必要な手順を引けるか</small></div>
+          <div class="m-label">手順の専門性 <small>スキル7,012件の手順書から、必要な手順を引けるか</small></div>
           <div class="bar-row"><span class="who">初期</span><div class="bar-track"><div class="bar-fill fill-before" style="width:45%"></div></div><span class="bar-val">45</span></div>
           <div class="bar-row"><span class="who">今</span><div class="bar-track"><div class="bar-fill fill-after" style="width:95%"></div></div><span class="bar-val">95</span></div>
         </div>
@@ -468,7 +468,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
         <noscript><p class="cmp-note">グラフの切り替えにはJavaScriptが必要です。要点だけ言うと、地頭はClaude Fable 5.2が65、GPT-6.3 Astraが64、れいは37で不変。れいが勝つのは手順の専門性95・文脈95・自動化92・価格90の観点です。</p></noscript>
       </div>
 
-      <p class="disclaimer">※ 凡例は ●＝公開ベンチマーク等の<b>実測</b>、○＝実測を根拠にした<b>推定</b>、△＝<b>主観評価</b>です。地頭「37」はAA Intelligence Index v5.0.2の実測値で、初期Museから今のれいまで不変。スキル1,934件とメモリーで上がったのは地頭ではなく、手順の専門性（45→95）・文脈（70→95）・自動化（75→92）と、手順に依存する作業の底上げです。各社の公式発表値ではありません。</p>
+      <p class="disclaimer">※ 凡例は ●＝公開ベンチマーク等の<b>実測</b>、○＝実測を根拠にした<b>推定</b>、△＝<b>主観評価</b>です。地頭「37」はAA Intelligence Index v5.0.2の実測値で、初期Museから今のれいまで不変。スキル7,012件とメモリーで上がったのは地頭ではなく、手順の専門性（45→95）・文脈（70→95）・自動化（75→92）と、手順に依存する作業の底上げです。各社の公式発表値ではありません。</p>
 
       <p class="evo-take">地頭が要る部分は上位モデルに任せて、手順・文脈・実行をれいが担う。「台本はClaude、制作と投稿はれい」という分担は、数字の上でも合理的です。</p>
     </div>
@@ -755,7 +755,7 @@ footer{background:var(--ink);color:#b9b3c9;padding:2.8rem 0 calc(2.8rem + max(en
      desc:"他のモデルは単体ではらるの文脈を持たない前提です。れいはメモリーとプロジェクト文脈が蓄積済みなので、ここが最大の武器です。",
      v:{initial:70,rei:95,wonder:30,luna:20,astra6:30,astra63:35,sonnet:30,opus:30,fable:30}},
     {label:"手順の専門性",badge:"△ 主観評価",
-     desc:"スキル1,934件は手順書の数で、必要な手順を引ける確率が上がります。ただし件数と性能は比例せず、誤選択のリスクもあるため95止まりです。",
+     desc:"スキル7,012件は手順書の数で、必要な手順を引ける確率が上がります。ただし件数と性能は比例せず、誤選択のリスクもあるため95止まりです。",
      v:{initial:45,rei:95,wonder:55,luna:35,astra6:60,astra63:65,sonnet:60,opus:62,fable:65}},
     {label:"速度",badge:"○ 実測を根拠にした推定",
      desc:"公開されているtok/sとタスク所要時間からの換算。れいはスキル検索・読み込みの分だけ、初期Museより少し遅くなります。",
